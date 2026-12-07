@@ -38,3 +38,16 @@ Private repo: git credentials (or `GITHUB_TOKEN`) must be available for install 
 - No hooks, MCP servers, or scripts anywhere in the plugin.
 - No secrets in the repo. Style profiles and samples are gitignored.
 - Review checklist: any change adding `hooks`, `mcpServers`, `Bash`, or scripts needs explicit review.
+
+## Version check
+
+`scripts/check-version.mjs` compares the installed plugin version with the latest version published in this marketplace on GitHub. It lives outside `plugins/`, so it is not shipped to plugin users.
+
+```
+node scripts/check-version.mjs                           # main branch
+node scripts/check-version.mjs --ref test/update-flow    # a specific branch
+node scripts/check-version.mjs --json                    # machine-readable
+```
+
+Exit codes: `0` up to date, `1` outdated or ahead, `2` not installed or could not determine.
+Requires `node`, the `claude` CLI, and an authenticated `gh` CLI (needed for the private repo). It makes read-only calls and spawns no shell.
