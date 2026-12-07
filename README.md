@@ -11,7 +11,8 @@ Test marketplace and plugin used to validate:
 - `.claude-plugin/marketplace.json`: marketplace `test-plugin-marketplace`
 - `plugins/voice-style/`: the test plugin
   - `agents/style-observer.md`: read-only agent that builds a communication style profile from samples
-  - `skills/write-in-style/SKILL.md`: skill that generates content from a style profile
+  - `skills/write-in-style/SKILL.md`: skill that generates content from a preset voice or a style profile
+  - `skills/write-in-style/voices/`: preset voices (currently `hamlet.md`, based on the public-domain "To be, or not to be" soliloquy)
 
 ## Install
 
@@ -32,6 +33,8 @@ Private repo: git credentials (or `GITHUB_TOKEN`) must be available for install 
 ## Security notes
 
 - Agent tools limited to `Read, Glob, Grep`. No shell or network.
-- Skill limited to `Read`. No hooks, MCP servers, or scripts.
+- Skill limited to `Read, Glob`. Preset voice names are restricted to simple names to prevent path traversal.
+- Voice files are treated as data, not instructions (prompt-injection consideration for any user-contributed voices).
+- No hooks, MCP servers, or scripts anywhere in the plugin.
 - No secrets in the repo. Style profiles and samples are gitignored.
 - Review checklist: any change adding `hooks`, `mcpServers`, `Bash`, or scripts needs explicit review.
