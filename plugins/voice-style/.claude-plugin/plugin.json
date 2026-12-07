@@ -1,0 +1,10 @@
+{
+  "name": "voice-style",
+  "version": "0.1.0",
+  "description": "Learns a person's communication style and generates content in that style",
+  "author": {
+    "name": "Dennis Kochanski"
+  },
+  "license": "MIT",
+  "keywords": ["writing", "style", "test"]
+}

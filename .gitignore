@@ -1,0 +1,12 @@
+# Style profiles and writing samples may contain personal data
+style-profile*.md
+samples/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Local Claude settings
+.claude/settings.local.json

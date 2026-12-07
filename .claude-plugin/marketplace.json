@@ -1,0 +1,16 @@
+{
+  "name": "test-plugin-marketplace",
+  "description": "Test marketplace for validating GitHub-based plugin distribution and updates",
+  "owner": {
+    "name": "Dennis Kochanski"
+  },
+  "plugins": [
+    {
+      "name": "voice-style",
+      "source": "./plugins/voice-style",
+      "description": "Learns a person's communication style and generates content in that style",
+      "category": "writing",
+      "tags": ["writing", "style", "test"]
+    }
+  ]
+}
